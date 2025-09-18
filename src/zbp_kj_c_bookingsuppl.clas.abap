@@ -1,0 +1,5 @@
+CLASS zbp_kj_c_bookingsuppl DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zkj_r_travel.
+ENDCLASS.
+
+CLASS zbp_kj_c_bookingsuppl IMPLEMENTATION.
+ENDCLASS.

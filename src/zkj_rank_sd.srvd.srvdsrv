@@ -1,0 +1,4 @@
+@EndUserText.label: 'Customer Rank Service Definition'
+define service ZKJ_RANK_SD {
+  expose ZC_KJ_CUST_RANK as CustRankSet;
+}

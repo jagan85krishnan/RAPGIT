@@ -1,0 +1,113 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{ 
+typeName: 'Travel',
+typeNamePlural: 'Travels',
+title: { value: 'TravelId' },
+description: { value: '_Customer.FirstName' }
+ }
+annotate entity ZKJ_PRJ_TRAVEL_EMP
+    with 
+{
+    @UI.facet: [{ 
+                    purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'Flight Ticket Price',
+                    position: 10,
+                    targetQualifier: 'price_data'
+    },
+    { 
+                    purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'Status',
+                    position: 20,
+                    targetQualifier: 'status'
+    },
+    {               purpose: #STANDARD,
+                    type: #COLLECTION,
+                    position: 10,
+                    id: 'coll_super',
+                    label: 'Additional Details' 
+    },
+    {               purpose: #STANDARD,
+                    type: #IDENTIFICATION_REFERENCE,
+                    position: 10,
+                    label: 'More Info',
+                    parentId: 'coll_super'
+    },
+    { 
+                    purpose: #STANDARD,
+                    type: #FIELDGROUP_REFERENCE,
+                    position: 20,
+                    label: 'Price Data',
+                    parentId: 'coll_super',
+                    targetQualifier: 'pricing'
+    },
+    { 
+                    purpose: #STANDARD,
+                    type: #FIELDGROUP_REFERENCE,
+                    position: 30,
+                    label: 'Dates',
+                    parentId: 'coll_super',
+                    targetQualifier: 'dates'
+    },
+        { 
+                    purpose: #STANDARD,
+                    type: #FIELDGROUP_REFERENCE,
+                    position: 40,
+                    label: 'Admin Info',
+                    parentId: 'coll_super',
+                    targetQualifier: 'admin'
+    },
+    { 
+                    purpose: #STANDARD,
+                    type: #LINEITEM_REFERENCE,
+                    label: 'Bookings',
+                    position: 20,
+                    targetElement: '_booking'
+    }
+    ]
+    @UI.selectionField: [{ position: 10  }]
+    @UI.lineItem: [{ position:10 },
+    { type:#FOR_ACTION, label: 'Copy Travel', dataAction: 'copyTrv' }]
+    @UI.identification: [{ position: 10 },
+    { type:#FOR_ACTION, label: 'Copy Trav', dataAction: 'copyTrv' }]
+    TravelId;
+    @UI.selectionField: [{ position: 20  }]
+    @UI.lineItem: [{ position:20 }]
+    @UI.identification: [{ position: 20 }]
+    AgencyId;
+    @UI.selectionField: [{ position: 30  }]
+    @UI.lineItem: [{ position:30 }]
+    @UI.identification: [{ position: 30 }]
+    CustomerId;
+    @UI.lineItem: [{ position:40 }]
+    @UI.fieldGroup: [{ position: 10, qualifier: 'dates', label: 'Start Date' }]
+    BeginDate;
+    @UI.fieldGroup: [{ position: 20, qualifier: 'dates', label: 'End Date' }]
+    EndDate;
+    @UI.fieldGroup: [{ position: 10, qualifier: 'pricing', label: 'Booking Fee' }]
+    BookingFee;
+    @UI.selectionField: [{ position: 40  }]
+    @UI.lineItem: [{ position:50 }]
+    @UI.dataPoint:{ qualifier: 'price_data', title: 'Flight Price' }
+    @UI.fieldGroup: [{ position: 20, qualifier: 'pricing', label: 'Total Price' }]
+    TotalPrice;
+//    @UI.lineItem: [{ position:60 }]
+    @UI.fieldGroup: [{ position: 30, qualifier: 'pricing', label: 'Currency Code' }]
+    CurrencyCode;
+//    Description;
+    @UI.selectionField: [{ position: 50  }]
+    @UI.lineItem: [{ position:70, criticality: 'Criticality', importance: #HIGH }]
+    @UI.dataPoint:{ qualifier: 'status', title: 'Travel Status', criticality: 'Criticality' }
+    @UI.fieldGroup: [{ position: 30, qualifier: 'dates', label: 'Status' }]
+    OverallStatus;
+    @UI.fieldGroup: [{ position: 10, qualifier: 'admin', label: 'Created By' }]
+    CreatedBy;
+    @UI.fieldGroup: [{ position: 20, qualifier: 'admin', label: 'Created At' }]
+    CreatedAt;
+    @UI.fieldGroup: [{ position: 30, qualifier: 'admin', label: 'Changed By' }]
+    LastChangedBy;
+    @UI.fieldGroup: [{ position: 40, qualifier: 'admin', label: 'Changed At' }]
+    LastChangedAt;
+    
+}

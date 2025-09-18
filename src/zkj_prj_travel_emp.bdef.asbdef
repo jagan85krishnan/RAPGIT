@@ -1,0 +1,31 @@
+projection;
+strict ( 2 );
+
+define behavior for ZKJ_PRJ_TRAVEL_EMP alias Travel //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use action copyTrv;
+
+  use association _booking { create; }
+}
+
+define behavior for ZKJ_PRJ_TRV_BOOKING alias Booking //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _travel;
+  use association _BookingSupplm { create; }
+}
+
+define behavior for ZKJ_PRJ_TRV_BOOKING_SUPPL alias BookingSuppl //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _Travel;
+  use association _booking;
+}
